@@ -2,7 +2,11 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.ChapterConfig)
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
-local profiles = _G.IronCrownProfiles
+local profiles
+repeat
+    task.wait()
+    profiles = _G.IronCrownProfiles
+until profiles
 
 local function syncStats(player, profile)
     local stats = player:FindFirstChild("leaderstats")
@@ -33,6 +37,7 @@ local function completeMission(player, missionId, optional)
     if not profile then return end
     local chapter = Config.Chapters[profile.ChapterIndex]
     if not chapter then return end
+    if not optional and chapter.MainMissions[profile.MissionIndex] ~= missionId then return end
     local key = chapter.Id .. ":" .. missionId
     local completed = optional and profile.CompletedSideStories or profile.CompletedMissions
     if completed[key] then return end
