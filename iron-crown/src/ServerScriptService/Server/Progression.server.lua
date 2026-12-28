@@ -22,12 +22,12 @@ local function award(player, xp, insight)
     if not profile then return end
     profile.XP += xp
     profile.Insight += insight
-    local newLevel = math.floor(profile.XP / 250) + 1
+    local newLevel = math.min(Config.MaxLevel, math.floor(profile.XP / 250) + 1)
     if newLevel > profile.Level then
         local gained = newLevel - profile.Level
         profile.Level = newLevel
-        profile.UpgradePoints += gained * 2
-        Remotes.Notify:FireClient(player, "LEVEL UP — " .. newLevel .. "  |  Upgrade points +" .. (gained * 2))
+        profile.UpgradePoints += gained * Config.UpgradePointsPerLevel
+        Remotes.Notify:FireClient(player, "LEVEL UP — " .. newLevel .. "  |  Upgrade points +" .. (gained * Config.UpgradePointsPerLevel))
     end
     syncStats(player, profile)
 end
@@ -38,25 +38,21 @@ local function completeMission(player, missionId, optional)
     local chapter = Config.Chapters[profile.ChapterIndex]
     if not chapter then return end
     if not optional and chapter.MainMissions[profile.MissionIndex] ~= missionId then return end
+
     local key = chapter.Id .. ":" .. missionId
     local completed = optional and profile.CompletedSideStories or profile.CompletedMissions
     if completed[key] then return end
+
     completed[key] = true
     award(player, optional and 90 or 180, optional and 40 or 75)
-    Remotes.Notify:FireClient(player, (optional and "SIDE STORY COMPLETE: " or "CHAPTER MISSION COMPLETE: ") .. missionId)
+    Remotes.Notify:FireClient(player, (optional and "SIDE STORY COMPLETE: " or "MISSION COMPLETE: ") .. missionId)
 
     if not optional then
         local nextIndex = profile.MissionIndex + 1
         if nextIndex > #chapter.MainMissions then
-            if profile.ChapterIndex < #Config.Chapters then
-                profile.ChapterIndex += 1
-                profile.MissionIndex = 1
-                local nextChapter = Config.Chapters[profile.ChapterIndex]
-                Remotes.Notify:FireClient(player, "NEW CHAPTER: " .. nextChapter.Name)
-            else
-                profile.MissionIndex = #chapter.MainMissions
-                Remotes.Notify:FireClient(player, "PART ONE COMPLETE — THE LAST HORIZON.")
-            end
+            profile.MissionIndex = #chapter.MainMissions
+            profile.ChapterComplete = true
+            Remotes.Notify:FireClient(player, "CHAPTER 1 COMPLETE — THANK YOU FOR PLAYING. THE NEXT CHAPTER ARRIVES IN A FUTURE UPDATE.")
         else
             profile.MissionIndex = nextIndex
         end
