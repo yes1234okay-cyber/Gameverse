@@ -39,6 +39,28 @@ The roadmap is a plan, not a promise of exact release dates. Each chapter should
 6. Enable Studio API access only when testing DataStores in a published test experience.
 7. Test interactions, combat, progression, mobile UI and saving in Studio before publishing.
 
+
+
+## Chapter 1 implementation status
+The current branch now includes:
+- A server-side Chapter 1 mission director for the opening sequence, supply search, refuge resupply, ridge signal and captain encounter.
+- Optional Lost Locket discovery.
+- Server-side enemy pursuit/contact damage prototype.
+- XP, Insight and level-up rewards from combat.
+- Objective HUD updates and keyboard/mobile upgrade actions.
+
+### First Studio test pass
+1. Confirm the place is configured for one player.
+2. Start a local server in Studio and verify only one player can join.
+3. Speak with Tomas, then Mara, then deliver the medicine bundle.
+4. Search the workshop crate and defeat two ridge scouts.
+5. Speak with Edda, collect all three caches, and investigate the ridge signal.
+6. Defeat the Ridge Captain and confirm Chapter 1 completion.
+7. Recover the Lost Locket and verify the side-story reward.
+8. Test save/load in a published private test experience with Studio API access enabled.
+
+**Testing status:** The project has not yet been run in Roblox Studio. The new mission flow, NPC movement, combat balance, DataStore behavior and mobile layout require engine testing before public release.
+
 ## Current prototype scope
 - Rojo project structure
 - Player profile persistence foundation
