@@ -77,7 +77,7 @@ prompt.Parent = elder
 prompt.Triggered:Connect(function(player)
     ReplicatedStorage.Remotes.Notify:FireClient(player, "REFUGE KEEPER: The ridge fires are back. Find out who is watching the valley.")
     local complete = _G.IronCrownCompleteMission
-    if complete then complete(player, "The Refuge", false) end
+    if complete then complete(player, "The Long Winter", false) end
 end)
 
 local function makeEnemy(name, position, health)
