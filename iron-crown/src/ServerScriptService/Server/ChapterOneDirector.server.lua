@@ -57,7 +57,8 @@ local function complete(player, mission)
     return true
 end
 
--- Replace the prototype's one-click mission completion with the actual opening sequence.
+-- Wait for the procedural world builder before replacing its prototype interaction.
+task.wait(2)
 local oldKeeper = world:FindFirstChild("RefugeKeeper")
 if oldKeeper then
     local oldPrompt = oldKeeper:FindFirstChildOfClass("ProximityPrompt")
